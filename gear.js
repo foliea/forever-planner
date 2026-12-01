@@ -277,7 +277,7 @@ const leftSlots = [
       itemId: 272743,
       icon: "./assets/icons/item-272743.jpg",
       quality: "Rare",
-      enchant: enchant("BUDGET", "Lesser Arcanum of Constitution · +100 Health", "budget"),
+      enchant: enchant("OPTIMAL", "Arcanum of Focus · +8 Spell Power", "final"),
       tooltip: vindicationTooltip("509 Armor · +25 Stamina · +11 Strength · +7 Intellect · +7 Critical Strike · +7 Spell Power"),
     }),
   ]),
@@ -286,7 +286,7 @@ const leftSlots = [
       itemId: 12929,
       icon: "./assets/icons/emberfury-talisman.jpg",
       quality: "Rare",
-      enchant: enchant("OPTIMAL", "Necklace Spell Power · +6 Spell Power", "final", "Necklace Strength · +5 Strength"),
+      enchant: enchant("OPTIMAL", "Necklace Spell Power · +6 Spell Power", "final"),
       tooltip: "Item Level 61 · Binds when picked up · Neck · +8 Stamina · +7 Fire Resistance · +14 Critical Strike · +6 Spell Power · Requires Level 56",
     }),
   ]),
@@ -303,7 +303,7 @@ const leftSlots = [
       itemId: 15421,
       icon: "./assets/icons/shroud-of-the-exile.jpg",
       quality: "Rare",
-      enchant: enchant("OPTIMAL", "Cloak Agility · +5 Agility", "final", "+3 Agility"),
+      enchant: enchant("OPTIMAL", "Cloak Agility · +5 Agility", "final"),
       tooltip: "Item Level 63 · Binds when picked up · Back · 45 Armor · +10 Intellect · +7 Spirit · +7 Stamina · +12 Spell Power",
     }),
   ]),
@@ -312,7 +312,7 @@ const leftSlots = [
       itemId: 272742,
       icon: "./assets/icons/item-272742.jpg",
       quality: "Rare",
-      enchant: enchant("BUDGET", "Greater Stats · +4 All Stats", "budget"),
+      enchant: enchant("OPTIMAL", "Greater Stats · +4 All Stats", "final"),
       tooltip: vindicationTooltip("627 Armor · +25 Stamina · +11 Strength · +11 Intellect · +7 Critical Strike"),
     }),
   ]),
@@ -321,7 +321,7 @@ const leftSlots = [
       itemId: 272778,
       icon: "./assets/icons/item-272778.jpg",
       quality: "Epic",
-      enchant: enchant("OPTIMAL", "Greater Spellpower · +16 Spell Power", "final", "+9 Strength"),
+      enchant: enchant("OPTIMAL", "Greater Spellpower · +16 Spell Power", "final"),
       tooltip: "Item Level 65 · Binds when picked up · Wrist · Plate · 323 Armor · +12 Strength · +20 Stamina · +7 Intellect · Requires Level 60",
     }),
   ]),
@@ -330,7 +330,7 @@ const leftSlots = [
       itemId: 19323,
       icon: "./assets/icons/unstoppable-force.jpg",
       quality: "Epic",
-      enchant: enchant("OPTIMAL PVP", "Steel Weapon Chain · Immune to Disarm", "final"),
+      enchant: enchant("OPTIMAL", "Spellblasting · +65 Spell Power", "final"),
       tooltip: "Item Level 60 · Binds when picked up · Unique · Two-Hand Mace · 152–255 Damage · Speed 3.60 · +18 Strength · +17 Stamina · +28 Critical Strike · Chance on hit: Stuns target for 1 sec · Requires Level 55",
     }),
   ]),
@@ -350,7 +350,7 @@ const rightSlots = [
       itemId: 272719,
       icon: "./assets/icons/item-272719.jpg",
       quality: "Rare",
-      enchant: enchant("BUDGET", "Mystic Heavy Armor Kit · +4 Spell Power / +24 Armor", "budget"),
+      enchant: enchant("OPTIMAL", "Holy Power · +20 Holy Damage", "final"),
       tooltip: vindicationTooltip("392 Armor · +19 Stamina · +11 Strength · +5 Intellect · +7 Spell Power · Increases the duration of Repentance by 1 sec"),
     }),
   ]),
@@ -367,7 +367,7 @@ const rightSlots = [
       itemId: 272744,
       icon: "./assets/icons/item-272744.jpg",
       quality: "Rare",
-      enchant: enchant("BUDGET", "Mystic Heavy Armor Kit · +4 Spell Power / +24 Armor", "budget"),
+      enchant: enchant("BUDGET", "Mystic Thick Armor Kit · +5 Spell Power / +32 Armor", "budget"),
       tooltip: vindicationTooltip("548 Armor · +25 Stamina · +13 Strength · +7 Critical Strike · +7 Spell Power"),
     }),
   ]),
@@ -376,7 +376,7 @@ const rightSlots = [
       itemId: 272718,
       icon: "./assets/icons/item-272718.jpg",
       quality: "Rare",
-      enchant: enchant("BUDGET", "Mystic Heavy Armor Kit · +4 Spell Power / +24 Armor", "budget"),
+      enchant: enchant("BUDGET", "Mystic Thick Armor Kit · +5 Spell Power / +32 Armor", "budget"),
       tooltip: vindicationTooltip("431 Armor · +19 Stamina · +10 Strength · +7 Intellect · +7 Spell Power"),
     }),
   ]),
@@ -421,7 +421,7 @@ const preRaidLeftSlots = leftSlots.map((gearSlot) => {
         itemId: 22411,
         icon: "inv_helmet_01",
         quality: "Rare",
-        enchant: enchant("OPTIMAL", "Lesser Arcanum of Voracity · +8 Strength", "final", "Lesser Arcanum of Constitution · +100 Health"),
+        enchant: enchant("OPTIMAL", "Arcanum of Focus · +8 Spell Power", "final"),
         tooltip: "Item Level 63 · Binds when picked up · Head · Plate · 534 Armor · +15 Strength · +23 Stamina · +15 Hit · Requires Level 58",
       }),
     ]);
@@ -432,7 +432,7 @@ const preRaidLeftSlots = leftSlots.map((gearSlot) => {
         itemId: 22403,
         icon: "./assets/icons/nacreous-shell-necklace.jpg",
         quality: "Rare",
-        enchant: enchant("OPTIMAL", "Necklace Spell Power · +6 Spell Power", "final", "Necklace Strength · +5 Strength"),
+        enchant: enchant("OPTIMAL", "Necklace Spell Power · +6 Spell Power", "final"),
         tooltip: "Item Level 61 · Binds when picked up · Neck · +8 Intellect · +7 Stamina · +10 Hit · +9 Spell Power · Requires Level 56",
       }),
     ]);
@@ -453,7 +453,7 @@ const preRaidLeftSlots = leftSlots.map((gearSlot) => {
         itemId: 272411,
         icon: "./assets/icons/arcanoweave-cloak.png",
         quality: "Rare",
-        enchant: enchant("OPTIMAL", "Cloak Agility · +5 Agility", "final", "+3 Agility"),
+        enchant: enchant("OPTIMAL", "Cloak Agility · +5 Agility", "final"),
         tooltip: "Item Level 65 · Binds when picked up · Back · 46 Armor · +8 Intellect · +10 Hit · +16 Spell Damage and Healing · Requires Level 60",
       }),
     ]);
@@ -475,7 +475,7 @@ const preRaidLeftSlots = leftSlots.map((gearSlot) => {
         itemId: 12936,
         icon: "./assets/icons/battleborn-armbraces.jpg",
         quality: "Rare",
-        enchant: enchant("OPTIMAL", "Greater Spellpower · +16 Spell Power", "final", "+9 Strength"),
+        enchant: enchant("OPTIMAL", "Greater Spellpower · +16 Spell Power", "final"),
         tooltip: "Item Level 63 · Binds when picked up · Wrist · Plate · 287 Armor · +7 Spirit · +10 Hit · +14 Critical Strike · Requires Level 58",
       }),
     ]);
@@ -511,7 +511,7 @@ const preRaidRightSlots = rightSlots.map((gearSlot) => {
         itemId: 280028,
         icon: "./assets/icons/heartflame-gauntlets.jpg",
         quality: "Rare",
-        enchant: enchant("OPTIMAL", "Holy Power · +20 Holy Damage", "final", "Mystic Heavy Armor Kit · +4 Spell Power / +24 Armor"),
+        enchant: enchant("OPTIMAL", "Holy Power · +20 Holy Damage", "final"),
         tooltip: "Item Level 63 · Binds when picked up · Hands · Plate · 410 Armor · +14 Intellect · +14 Critical Strike · +18 Holy Spell Damage · Requires Level 58",
       }),
     ]);
@@ -522,7 +522,6 @@ const preRaidRightSlots = rightSlots.map((gearSlot) => {
         itemId: 16723,
         icon: "./assets/icons/lightforge-belt.jpg",
         quality: "Rare",
-        enchant: enchant("TINKER", "Nitro Boosts · Engineering 280 · up to +160% movement speed for up to 8 sec", "final"),
         tooltip: lightforgeTooltip("Item Level 58 · 341 Armor · +10 Strength · +9 Stamina · +15 Intellect · +5 Hit · +7 Spell Damage and Healing"),
       }),
     ]);
@@ -533,19 +532,19 @@ const preRaidRightSlots = rightSlots.map((gearSlot) => {
         itemId: 272744,
         icon: "./assets/icons/item-272744.jpg",
         quality: "Rare",
-        enchant: enchant("BUDGET", "Mystic Heavy Armor Kit · +4 Spell Power / +24 Armor", "budget"),
+        enchant: enchant("BUDGET", "Mystic Thick Armor Kit · +5 Spell Power / +32 Armor", "budget"),
         tooltip: vindicationTooltip("548 Armor · +25 Stamina · +13 Strength · +7 Critical Strike · +7 Spell Power"),
       }),
     ]);
   }
   if (gearSlot.id === "feet") {
-    return slot("pre-raid-feet", "Feet", "./assets/icons/item-272718.jpg", [
-      item("vindication-boots", "Premier Chevalier Sabatons", "PvP · Level 55 · Honor + Marks", {
-        itemId: 272718,
-        icon: "./assets/icons/item-272718.jpg",
-        quality: "Rare",
-        enchant: enchant("BUDGET", "Mystic Heavy Armor Kit · +4 Spell Power / +24 Armor", "budget"),
-        tooltip: vindicationTooltip("431 Armor · +19 Stamina · +10 Strength · +7 Intellect · +7 Spell Power"),
+    return slot("pre-raid-feet", "Feet", "./assets/icons/item-272781.jpg", [
+      item("epic-vindication-boots", "Premier Knight-Champion's Chevalier Boots", "PvP · Rank 9 seal upgrade", {
+        itemId: 272781,
+        icon: "./assets/icons/item-272781.jpg",
+        quality: "Epic",
+        enchant: enchant("OPTIMAL", "Mystic Rugged Armor Kit · +6 Spell Power / +40 Armor", "final"),
+        tooltip: mixedVindicationTooltip("Item Level 65 · 507 Armor · +12 Strength · +26 Stamina · +8 Intellect · +14 Spell Power"),
       }),
     ]);
   }
@@ -599,7 +598,7 @@ const preRaidDegenLeftSlots = preRaidLeftSlots.map((gearSlot) => {
         itemId: 226997,
         icon: "inv_helmet_08",
         quality: "Epic",
-        enchant: enchant("OPTIMAL", "Lesser Arcanum of Voracity · +8 Strength", "final", "Lesser Arcanum of Constitution · +100 Health"),
+        enchant: enchant("OPTIMAL", "Arcanum of Focus · +8 Spell Power", "final"),
         tooltip: soulforgeTooltip("Item Level 60 · Binds when picked up · Head · Plate · 556 Armor · +16 Strength · +17 Stamina · +17 Intellect · +12 Spirit · +14 Critical Strike · +14 Spell Power"),
       }),
     ]);
@@ -610,7 +609,7 @@ const preRaidDegenLeftSlots = preRaidLeftSlots.map((gearSlot) => {
         itemId: 22403,
         icon: "./assets/icons/nacreous-shell-necklace.jpg",
         quality: "Rare",
-        enchant: enchant("OPTIMAL", "Necklace Spell Power · +6 Spell Power", "final", "Necklace Strength · +5 Strength"),
+        enchant: enchant("OPTIMAL", "Necklace Spell Power · +6 Spell Power", "final"),
         tooltip: "Item Level 61 · Binds when picked up · Neck · +8 Intellect · +7 Stamina · +10 Hit · +9 Spell Power · Requires Level 56",
       }),
     ]);
@@ -646,7 +645,6 @@ const preRaidDegenRightSlots = preRaidRightSlots.map((gearSlot) => {
         itemId: 226994,
         icon: "inv_belt_11",
         quality: "Rare",
-        enchant: enchant("TINKER", "Nitro Boosts · Engineering 280 · up to +160% movement speed for up to 8 sec", "final"),
         tooltip: soulforgeTooltip("Item Level 65 · Binds when picked up · Waist · Plate · 380 Armor · +10 Strength · +11 Stamina · +11 Intellect · +4 Mana per 5 sec · +12 Spell Power"),
       }),
     ]);
@@ -657,7 +655,7 @@ const preRaidDegenRightSlots = preRaidRightSlots.map((gearSlot) => {
         itemId: 272784,
         icon: "inv_pants_04",
         quality: "Epic",
-        enchant: enchant("OPTIMAL", "Mystic Rugged Armor Kit · +6 Spell Power / +40 Armor", "final", "Mystic Heavy Armor Kit · +4 Spell Power / +24 Armor"),
+        enchant: enchant("OPTIMAL", "Mystic Rugged Armor Kit · +6 Spell Power / +40 Armor", "final", "Mystic Thick Armor Kit · +5 Spell Power / +32 Armor"),
         tooltip: epicVindicationTooltip("646 Armor · +15 Strength · +34 Stamina · +14 Critical Strike · +14 Spell Power"),
       }),
     ]);
@@ -668,7 +666,7 @@ const preRaidDegenRightSlots = preRaidRightSlots.map((gearSlot) => {
         itemId: 272781,
         icon: "./assets/icons/item-272781.jpg",
         quality: "Epic",
-        enchant: enchant("OPTIMAL", "Mystic Rugged Armor Kit · +6 Spell Power / +40 Armor", "final", "Mystic Heavy Armor Kit · +4 Spell Power / +24 Armor"),
+        enchant: enchant("OPTIMAL", "Mystic Rugged Armor Kit · +6 Spell Power / +40 Armor", "final", "Mystic Thick Armor Kit · +5 Spell Power / +32 Armor"),
         tooltip: epicVindicationTooltip("507 Armor · +12 Strength · +26 Stamina · +8 Intellect · +14 Spell Power"),
       }),
     ]);
