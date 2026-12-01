@@ -1,7 +1,16 @@
 const GEAR_STORAGE_KEY = "lightbind-shockadin-gear-v1";
 const GUIDE_STORAGE_KEY = "lightbind-shockadin-guide-v1";
-const ACTION_BAR_STORAGE_KEY = "lightbind-paladin-layout-v1";
 const ICON_ROOT = "./assets/icons/";
+const HUMAN_PALADIN_BASE_STATS = {
+  health: 1381,
+  mana: 1512,
+  strength: 105,
+  attackPower: 160,
+  agility: 65,
+  stamina: 100,
+  intellect: 70,
+  spirit: 75,
+};
 const WOWSIMS_SHOCKADIN_TALENTS = "05025210221021--0523330110130033";
 const WOWSIMS_SLOT_ORDER = [
   "Head",
@@ -85,6 +94,8 @@ const SET_BONUS_RULES = {
 };
 
 const SUMMARY_STATS = [
+  ["health", "Health"],
+  ["mana", "Mana"],
   ["armor", "Armor"],
   ["strength", "Strength"],
   ["attackPower", "Attack Power"],
@@ -94,8 +105,9 @@ const SUMMARY_STATS = [
   ["spirit", "Spirit"],
   ["hit", "Hit Chance"],
   ["expertise", "Expertise"],
-  ["criticalStrike", "Critical Strike Chance"],
-  ["spellDamage", "Spell Damage"],
+  ["criticalStrike", "Melee Crit Chance"],
+  ["spellCriticalStrike", "Spell Crit Chance"],
+  ["spellDamage", "Holy Spell Damage"],
   ["healing", "Healing"],
   ["spellPenetration", "Spell Penetration"],
   ["mp5", "Mana / 5 sec"],
@@ -806,11 +818,14 @@ function render() {
 
 function loadoutSummaryMarkup(left, right) {
   const candidates = [...left, ...right].flatMap((gearSlot) => gearSlot.items);
-  const totals = Object.fromEntries(SUMMARY_STATS.map(([key]) => [key, 0]));
+  const totals = Object.fromEntries(
+    SUMMARY_STATS.map(([key]) => [key, HUMAN_PALADIN_BASE_STATS[key] ?? 0]),
+  );
   const setCounts = new Map();
 
   candidates.forEach((candidate) => {
     addStaticStats(totals, candidate.tooltip);
+    if (candidate.enchant?.name) addStaticStats(totals, candidate.enchant.name);
     const setName = candidateSetName(candidate);
     if (setName) setCounts.set(setName, (setCounts.get(setName) ?? 0) + 1);
   });
@@ -833,22 +848,36 @@ function loadoutSummaryMarkup(left, right) {
     }
   });
 
+  const strengthTalentBonus = Math.floor(totals.strength * 0.1);
+  totals.strength += strengthTalentBonus;
+  const spellDamageTalentBonus = Math.floor(totals.intellect * 0.6);
+  totals.spellDamage += spellDamageTalentBonus;
+
+  totals.health += Math.max(0, totals.stamina - 20) * 10;
+  totals.mana += 20 + (Math.max(0, totals.intellect - 20) * 15);
+  totals.attackPower += totals.strength * 2;
+  totals.spirit = Math.floor(totals.spirit * 1.1);
+
+  const critFromRating = totals.criticalStrike / 14;
+  totals.criticalStrike = 0.7 + (totals.agility * 0.0506) + critFromRating;
+  totals.spellCriticalStrike = 3.5 + (totals.intellect * 0.0167) + critFromRating;
+
   const stats = SUMMARY_STATS
     .filter(([key]) => totals[key])
     .map(([key, label]) => {
       let talentBonus = "";
       if (key === "strength") {
-        talentBonus = `<em class="stat-derived" title="Divine Strength: +10% Strength">(+${Math.floor(totals.strength * 0.1)})</em>`;
+        talentBonus = `<em class="stat-derived" title="Divine Strength: +10% Strength">(incl. +${strengthTalentBonus} from talents)</em>`;
       }
       if (key === "spellDamage") {
-        talentBonus = `<em class="stat-derived" title="Champion of the Light: 60% of Intellect">(+${Math.floor(totals.intellect * 0.6)})</em>`;
+        talentBonus = `<em class="stat-derived" title="Champion of the Light: 60% of total Intellect">(incl. +${spellDamageTalentBonus} from talents)</em>`;
       }
       return `<span><small>${label}</small><strong>${formatSummaryStat(key, totals[key])}${talentBonus}</strong></span>`;
     })
     .join("");
 
   return `
-    <p>Loadout totals</p>
+    <p>Character totals</p>
     <div class="stat-recap-grid">${stats}</div>
     <div class="stat-recap-sets">
       <span>Active set bonuses</span>
@@ -860,7 +889,10 @@ function loadoutSummaryMarkup(left, right) {
 function formatSummaryStat(stat, value) {
   if (stat === "hit") return `+${trimDecimals(value / 10)}%`;
   if (stat === "expertise") return `+${trimDecimals(value / 10)}%`;
-  if (stat === "criticalStrike") return `+${trimDecimals(value / 14)}%`;
+  if (stat === "criticalStrike" || stat === "spellCriticalStrike") {
+    return `${trimDecimals(value)}%`;
+  }
+  if (stat === "health" || stat === "mana") return `${value}`;
   return `+${value}`;
 }
 
@@ -889,12 +921,20 @@ function addStaticStats(totals, tooltip) {
     addStatMatch(totals, segment, /\+(\d+)\s+Spell Penetration/i, "spellPenetration");
     addStatMatch(totals, segment, /\+?(\d+)\s+(?:Mana per 5 sec|mana per 5 sec)/i, "mp5");
 
-    const sharedPower = segment.match(/\+(\d+)\s+(?:Spell Power|Spell Damage and Healing|Holy Spell Damage)/i);
+    const allStats = Number(segment.match(/\+(\d+)\s+All Stats/i)?.[1] ?? 0);
+    if (allStats) {
+      ["strength", "agility", "stamina", "intellect", "spirit"].forEach((stat) => {
+        totals[stat] += allStats;
+      });
+    }
+
+    const sharedPower = segment.match(/\+(\d+)\s+(?:Spell Power|Spell Damage and Healing)/i);
     if (sharedPower) {
       totals.spellDamage += Number(sharedPower[1]);
       totals.healing += Number(sharedPower[1]);
       return;
     }
+    addStatMatch(totals, segment, /\+(\d+)\s+(?:Holy Spell Damage|Holy Damage)/i, "spellDamage");
     addStatMatch(totals, segment, /\+(\d+)\s+Spell Damage/i, "spellDamage");
     addStatMatch(totals, segment, /\+(\d+)\s+Healing/i, "healing");
   });
@@ -1301,45 +1341,6 @@ function hideQuestTooltip() {
   document.querySelector("#questPanelTooltip")?.remove();
 }
 
-async function saveRepositoryProfile() {
-  if (!window.showSaveFilePicker) {
-    showToast("Profile-file saving requires Chrome or Edge");
-    return;
-  }
-  let actionBars = null;
-  try {
-    actionBars = JSON.parse(localStorage.getItem(ACTION_BAR_STORAGE_KEY));
-  } catch {
-    actionBars = null;
-  }
-  if (!actionBars?.layouts || (actionBars.version ?? 0) < 18) {
-    const response = await fetch("./grimar-layout-2026-11-12.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("Could not load action-bar preset");
-    actionBars = await response.json();
-  }
-  const profile = {
-    app: "Grimar",
-    format: "repository-profile",
-    version: 2,
-    savedAt: new Date().toISOString(),
-    actionBars,
-    lockedObtainedGear: [...lockedObtained],
-    obtainedGear: [...obtained],
-    completedGuideItems: [...completedGuideItems],
-  };
-  const handle = await window.showSaveFilePicker({
-    suggestedName: "grimar-profile.json",
-    types: [{
-      description: "Grimar profile",
-      accept: { "application/json": [".json"] },
-    }],
-  });
-  const writable = await handle.createWritable();
-  await writable.write(`${JSON.stringify(profile, null, 2)}\n`);
-  await writable.close();
-  showToast("grimar-profile.json updated");
-}
-
 async function hydrateRepositoryProfile() {
   const response = await fetch("./grimar-profile.json", { cache: "no-store" });
   if (!response.ok) return;
@@ -1365,25 +1366,6 @@ async function hydrateRepositoryProfile() {
   render();
   updateGuideChecklist();
 }
-
-document.querySelector("#saveProfileButton").addEventListener("click", () => {
-  saveRepositoryProfile().catch((error) => {
-    if (error?.name === "AbortError") return;
-    console.error(error);
-    showToast("Could not save profile file");
-  });
-});
-
-document.querySelector("#resetGearButton").addEventListener("click", () => {
-  if (!window.confirm("Clear all gear and guide progress?")) return;
-  obtained = new Set(lockedObtained);
-  completedGuideItems = new Set();
-  saveObtained();
-  saveGuideProgress();
-  render();
-  updateGuideChecklist();
-  showToast("All progress reset");
-});
 
 function setupGuideChecklist() {
   document.querySelectorAll("[data-guide-id]").forEach((entry) => {
