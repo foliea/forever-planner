@@ -51,7 +51,7 @@ const WOWSIMS_ENCHANTS = {
     Wrists: 7665,
     Hands: 7646,
     Legs: 8489,
-    Feet: 8492,
+    Feet: 8489,
     "Two-Hand": 7662,
   },
 };
@@ -529,17 +529,6 @@ const preRaidRightSlots = rightSlots.map((gearSlot) => {
       }),
     ]);
   }
-  if (gearSlot.id === "feet") {
-    return slot("pre-raid-feet", "Feet", "./assets/icons/item-272781.jpg", [
-      item("epic-vindication-boots", "Premier Knight-Champion's Chevalier Boots", "PvP · Rank 9 seal upgrade", {
-        itemId: 272781,
-        icon: "./assets/icons/item-272781.jpg",
-        quality: "Epic",
-        enchant: enchant("OPTIMAL", "Mystic Rugged Armor Kit · +6 Spell Power / +40 Armor", "final"),
-        tooltip: mixedVindicationTooltip("Item Level 65 · 507 Armor · +12 Strength · +26 Stamina · +8 Intellect · +14 Spell Power"),
-      }),
-    ]);
-  }
   if (gearSlot.id === "ring-one") {
     return slot("pre-raid-ring-one", "Finger 1", "./assets/icons/don-julios-band.jpg", [
       item("don-julios-band", "Don Julio's Band", "Alterac Valley · Stormpike Guard Exalted", {
@@ -571,12 +560,12 @@ const preRaidRightSlots = rightSlots.map((gearSlot) => {
     ]);
   }
   if (gearSlot.id === "trinket-two") {
-    return slot("pre-raid-trinket-two", "Trinket 2", "./assets/icons/sanctified-orb.jpg", [
-      item("sanctified-orb", "Sanctified Orb", "Forging the Mightstone quest", {
-        itemId: 20512,
-        icon: "./assets/icons/sanctified-orb.jpg",
+    return slot("pre-raid-trinket-two", "Trinket 2", "./assets/icons/blackhands-breadth.jpg", [
+      item("blackhands-breadth", "Blackhand's Breadth", "General Drakkisath's Demise quest · UBRS", {
+        itemId: 13965,
+        icon: "./assets/icons/blackhands-breadth.jpg",
         quality: "Rare",
-        tooltip: "Item Level 52 · Binds when picked up · Unique · Trinket · +15 Spell Power · Use: Restores 319 to 361 mana, doubled in Wasteland or Haunted areas · 5 Min Cooldown",
+        tooltip: "Item Level 63 · Binds when picked up · Unique-Equipped · Trinket · Equip: Improves your chance to get a Critical Strike with Melee and Ranged attacks by 1.0% · Use: Marks your target, increasing your Critical Strike chance against them by 5% for 20 sec. This effect is doubled against Orcs and Ogres. · 5 Min Cooldown",
       }),
     ]);
   }
@@ -636,14 +625,6 @@ function enchant(label, name, tier, budget) {
 
 function vindicationTooltip(stats) {
   return `Item Level 60 · ${stats} · Lieutenant Commander's Vindication — (2) +23 Spell Damage and Healing · (4) −10 sec Hammer of Justice cooldown · (6) +20 Stamina`;
-}
-
-function mixedVindicationTooltip(stats) {
-  return `${stats} · Lieutenant Commander's Vindication — (2) +23 Spell Damage and Healing · (4) −10 sec Hammer of Justice cooldown · (6) +20 Stamina`;
-}
-
-function epicVindicationTooltip(stats) {
-  return `Item Level 65 · ${stats} · Field Marshal's Vindication — (2) +20 Stamina · (3) −10 sec Hammer of Justice cooldown · (6) +23 Spell Damage and Healing`;
 }
 
 function lightforgeTooltip(stats) {
@@ -848,6 +829,7 @@ function loadoutSummaryMarkup(left, right, options = {}) {
   const totals = Object.fromEntries(
     SUMMARY_STATS.map(([key]) => [key, HUMAN_PALADIN_BASE_STATS[key] ?? 0]),
   );
+  totals.meleeCriticalStrikePercent = 0;
   const setCounts = new Map();
 
   candidates.forEach((candidate) => {
@@ -893,6 +875,7 @@ function loadoutSummaryMarkup(left, right, options = {}) {
   totals.criticalStrike = 0.7
     + (totals.agility * 0.0506)
     + critFromRating
+    + totals.meleeCriticalStrikePercent
     + (buffs.meleeCriticalStrikePercent ?? 0);
   totals.spellCriticalStrike = 3.5 + (totals.intellect * 0.0167) + critFromRating;
 
@@ -948,6 +931,12 @@ function addStaticStats(totals, tooltip) {
     : tooltip.slice(0, tooltip.lastIndexOf(" · ", setIndex));
 
   staticText.split(" · ").forEach((segment) => {
+    const meleeCriticalStrike = segment.match(
+      /Critical Strike with Melee and Ranged attacks by ([\d.]+)%/i,
+    );
+    if (meleeCriticalStrike) {
+      totals.meleeCriticalStrikePercent += Number(meleeCriticalStrike[1]);
+    }
     if (/^(Equip:|Use:|Increases|Chance)/i.test(segment)) return;
     addStatMatch(totals, segment, /(\d+)\s+Armor/i, "armor");
     addStatMatch(totals, segment, /\+(\d+)\s+Strength/i, "strength");
