@@ -248,6 +248,29 @@ const CONSUMABLE_LOCKOUTS = {
   "raid-bandage": lockout("BANDAGE · 60S LOCKOUT", "separate"),
 };
 
+const RAID_NIGHT_QUANTITIES = {
+  "raid-supreme-power": "BRING 2 · FULL NIGHT",
+  "raid-holy-power": "BRING 8 + 1 / WIPE",
+  "raid-greater-arcane": "BRING 4 + 1 / WIPE",
+  "raid-greater-mageblood": "BRING 8 + 1 / WIPE",
+  "raid-mongoose": "BRING 4 + 1 / WIPE",
+  "raid-roids": "BRING 1 · HARDEST HOUR",
+  "raid-juju-power": "BRING 8 + 1 / WIPE",
+  "raid-firewater": "BRING 12 + 1 / WIPE",
+  "raid-lobster-stew": "BRING 8 + 1 / WIPE",
+  "raid-chili": "BRING 24 + 1 / WIPE",
+  "raid-spellblasting": "BRING 20",
+  "raid-mana": "BRING 20",
+  "raid-healing": "BRING 10",
+  "raid-rejuvenation": "BRING 10",
+  "raid-healthstone": "1 AT A TIME · REFILL",
+  "raid-bandage": "BRING 20",
+  "raid-shadow-oil": "BRING 8 · FULL NIGHT",
+  "raid-holy-hand-grenade": "BRING 20",
+  "raid-sapper": "BRING 10",
+  "raid-repair-bot": "BRING 2",
+};
+
 const leftSlots = [
   slot("head", "Head", "./assets/icons/item-272743.jpg", [
     item("vindication-head", "Premier Chevalier Headguard", "PvP · Level 55 · Honor + Marks", {
@@ -857,12 +880,14 @@ function slotMarkup(gearSlot) {
 
 function consumableMarkup(candidate) {
   const itemLockout = CONSUMABLE_LOCKOUTS[candidate.id];
+  const raidQuantity = RAID_NIGHT_QUANTITIES[candidate.id];
   return `
     <article class="consumable-card" data-gear-id="${candidate.id}" tabindex="0">
       <img src="${iconUrl(candidate.icon)}" alt="">
       <span>
         <small>${candidate.category}</small>
         <strong>${candidate.name}</strong>
+        ${raidQuantity ? `<b class="consumable-quantity">${raidQuantity}</b>` : ""}
         ${itemLockout ? `<em class="consumable-lockout consumable-lockout-${itemLockout.tone}">${itemLockout.label}</em>` : ""}
       </span>
     </article>
