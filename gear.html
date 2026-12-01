@@ -15,7 +15,7 @@
     <div class="ambient ambient-two"></div>
 
     <header class="topbar">
-      <a class="brand" href="./index.html" aria-label="Grimar action bar planner">
+      <a class="brand" href="./gear.html" aria-label="Paladin gear targets">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
             <path d="M20 4v32M4 20h32" />
@@ -78,8 +78,8 @@
           </div>
           <div class="gear-toolbar-actions">
             <span class="modifier-tag shift">BLUE VINDICATION</span>
-            <button class="button ghost" type="button" data-mythicsim-export="pvp-starter">
-              Export to MythicSim
+            <button class="button ghost" type="button" data-wowsims-export="pvp-starter">
+              Export to WoWSims
             </button>
           </div>
         </div>
@@ -257,8 +257,8 @@
           </div>
           <div class="gear-toolbar-actions">
             <span class="modifier-tag shift">FIRST RAID TARGETS</span>
-            <button class="button ghost" type="button" data-mythicsim-export="pre-raid">
-              Export to MythicSim
+            <button class="button ghost" type="button" data-wowsims-export="pre-raid">
+              Export to WoWSims
             </button>
           </div>
         </div>
@@ -332,28 +332,28 @@
 
     </main>
 
-    <dialog id="mythicSimExportDialog">
+    <dialog id="wowSimsExportDialog">
       <form method="dialog" class="dialog-card">
         <div class="dialog-heading">
           <div>
-            <p class="section-label">MythicSim · Shockadin</p>
-            <h2 id="mythicSimExportTitle">Export loadout</h2>
+            <p class="section-label">WoWSims Forever · Shockadin</p>
+            <h2 id="wowSimsExportTitle">Export loadout</h2>
           </div>
           <button class="close-button" value="cancel" aria-label="Close">×</button>
         </div>
         <p class="dialog-copy">
-          Import this JSON into MythicSim. It contains the selected gear, the best
-          planned enchants, and the Shockadin talents.
+          In WoWSims, choose Import → JSON and paste this export. It contains the
+          selected gear, planned enchants, and Shockadin talents.
         </p>
-        <textarea class="export-text" id="mythicSimExportText" readonly></textarea>
+        <textarea class="export-text" id="wowSimsExportText" readonly></textarea>
         <div class="dialog-actions">
           <a
             class="button ghost button-link"
-            href="https://mythicsim.com/wow-forever/sim"
+            href="https://www.wowsims.com/forever/paladin/retribution/"
             target="_blank"
             rel="noreferrer"
-          >Open MythicSim</a>
-          <button class="button primary" id="copyMythicSimExport" type="button">
+          >Open WoWSims</a>
+          <button class="button primary" id="copyWoWSimsExport" type="button">
             Copy to clipboard
           </button>
         </div>
@@ -362,6 +362,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./gear.js?v=134"></script>
+    <script src="./gear.js?v=135"></script>
   </body>
 </html>

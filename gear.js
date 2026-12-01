@@ -2,22 +2,8 @@ const GEAR_STORAGE_KEY = "lightbind-shockadin-gear-v1";
 const GUIDE_STORAGE_KEY = "lightbind-shockadin-guide-v1";
 const ACTION_BAR_STORAGE_KEY = "lightbind-paladin-layout-v1";
 const ICON_ROOT = "./assets/icons/";
-const MYTHICSIM_SHOCKADIN_TALENTS = "05025210221021--0523330110130033";
-const MYTHICSIM_PALADIN_TALENT_SPELL_IDS = [
-  [
-    20205, 20262, 20237, 1310899, 20224, 429144, 20216, 20210, 1237268,
-    1310904, 426065, 1328548, 1310905, 1311606, 1328550, 5923, 1310911,
-  ],
-  [
-    20257, 20127, 20189, 20174, 1224697, 1311015, 20487, 20150, 20143,
-    1310994, 20468, 20096, 1328546, 20925, 20177, 1311034, 1328544,
-  ],
-  [
-    20060, 20101, 25956, 20117, 1311074, 9452, 9453, 20375, 26022,
-    9799, 1311087, 20111, 1328370, 20066, 20049, 1311084, 1310735,
-  ],
-];
-const MYTHICSIM_SLOT_ORDER = [
+const WOWSIMS_SHOCKADIN_TALENTS = "05025210221021--0523330110130033";
+const WOWSIMS_SLOT_ORDER = [
   "Head",
   "Neck",
   "Shoulders",
@@ -33,28 +19,29 @@ const MYTHICSIM_SLOT_ORDER = [
   "Trinket 1",
   "Trinket 2",
   "Two-Hand",
+  null,
   "Libram",
 ];
-const MYTHICSIM_ENCHANTS = {
+const WOWSIMS_ENCHANTS = {
   "pvp-starter": {
-    Head: 1506,
+    Head: 2544,
     Neck: 8218,
     Back: 7667,
     Chest: 1891,
     Wrists: 7665,
     Hands: 7646,
-    Legs: 8492,
-    Feet: 8492,
-    "Two-Hand": 37,
+    Legs: 8489,
+    Feet: 8489,
+    "Two-Hand": 7662,
   },
   "pre-raid": {
-    Head: 1506,
+    Head: 2544,
     Neck: 8218,
     Back: 7667,
     Chest: 1891,
     Wrists: 7665,
     Hands: 7646,
-    Legs: 8492,
+    Legs: 8489,
     Feet: 8492,
     "Two-Hand": 7662,
   },
@@ -929,55 +916,41 @@ function activeLoadoutSlots() {
   return [leftSlots, rightSlots];
 }
 
-function mythicSimExport(loadoutId) {
+function wowSimsExport(loadoutId) {
   const loadouts = {
     "pvp-starter": [leftSlots, rightSlots],
     "pre-raid": [preRaidLeftSlots, preRaidRightSlots],
   };
   const [left, right] = loadouts[loadoutId] ?? loadouts["pvp-starter"];
   const slotsByName = new Map([...left, ...right].map((gearSlot) => [gearSlot.name, gearSlot]));
-  const items = MYTHICSIM_SLOT_ORDER.flatMap((slotName) => {
+  const items = WOWSIMS_SLOT_ORDER.map((slotName) => {
+    if (!slotName) return {};
     const candidate = slotsByName.get(slotName)?.items[0];
-    if (!candidate?.itemId) return [];
+    if (!candidate?.itemId) return {};
     const exported = { id: candidate.itemId };
-    const enchantId = MYTHICSIM_ENCHANTS[loadoutId]?.[slotName];
+    const enchantId = WOWSIMS_ENCHANTS[loadoutId]?.[slotName];
     if (enchantId) exported.enchant = enchantId;
-    return [exported];
+    return exported;
   });
 
   return JSON.stringify({
-    name: {
-      "pvp-starter": "Grimar PvP",
-      "pre-raid": "Grimar Pre-raid",
-    }[loadoutId] ?? "Grimar PvP",
-    realm: "",
-    flavor: "forever",
-    race: "Human",
-    class: "paladin",
-    level: 60,
-    talents: MYTHICSIM_SHOCKADIN_TALENTS,
-    mythicsim: {
-      clientBuild: "70707",
-      talentSource: "traits",
-      talentSpells: mythicSimTalentSpells(MYTHICSIM_SHOCKADIN_TALENTS),
+    apiVersion: 2,
+    player: {
+      apiVersion: 2,
+      name: {
+        "pvp-starter": "Grimar PvP",
+        "pre-raid": "Grimar Pre-raid",
+      }[loadoutId] ?? "Grimar PvP",
+      race: "RaceHuman",
+      class: "ClassPaladin",
+      equipment: { items },
+      talentsString: WOWSIMS_SHOCKADIN_TALENTS,
+      profession1: "Engineering",
     },
-    professions: [{ name: "Engineering", level: 300 }],
-    gear: { items },
   }, null, 2);
 }
 
-function mythicSimTalentSpells(talents) {
-  const ranksByTree = talents.split("-");
-  return MYTHICSIM_PALADIN_TALENT_SPELL_IDS.map((spellIds, treeIndex) => {
-    const ranks = ranksByTree[treeIndex] || "";
-    return spellIds.map((spellId, nodeIndex) => [
-      spellId,
-      Number(ranks[nodeIndex] || 0),
-    ]);
-  });
-}
-
-async function copyMythicSimText(textarea) {
+async function copyWoWSimsText(textarea) {
   try {
     await navigator.clipboard.writeText(textarea.value);
   } catch {
@@ -985,18 +958,18 @@ async function copyMythicSimText(textarea) {
     textarea.select();
     document.execCommand("copy");
   }
-  showToast("MythicSim export copied");
+  showToast("WoWSims export copied");
 }
 
-function setupMythicSimExport() {
-  const dialog = document.querySelector("#mythicSimExportDialog");
-  const textarea = document.querySelector("#mythicSimExportText");
-  const title = document.querySelector("#mythicSimExportTitle");
+function setupWoWSimsExport() {
+  const dialog = document.querySelector("#wowSimsExportDialog");
+  const textarea = document.querySelector("#wowSimsExportText");
+  const title = document.querySelector("#wowSimsExportTitle");
 
-  document.querySelectorAll("[data-mythicsim-export]").forEach((button) => {
+  document.querySelectorAll("[data-wowsims-export]").forEach((button) => {
     button.addEventListener("click", () => {
-      const loadoutId = button.dataset.mythicsimExport;
-      textarea.value = mythicSimExport(loadoutId);
+      const loadoutId = button.dataset.wowsimsExport;
+      textarea.value = wowSimsExport(loadoutId);
       title.textContent = {
         "pvp-starter": "Export PvP loadout",
         "pre-raid": "Export pre-raid loadout",
@@ -1007,8 +980,8 @@ function setupMythicSimExport() {
     });
   });
 
-  document.querySelector("#copyMythicSimExport").addEventListener("click", () => {
-    copyMythicSimText(textarea);
+  document.querySelector("#copyWoWSimsExport").addEventListener("click", () => {
+    copyWoWSimsText(textarea);
   });
 }
 
@@ -1476,7 +1449,7 @@ function setupGearTabs() {
 render();
 setupGearTabs();
 hydrateRepositoryProfile().catch(console.error);
-setupMythicSimExport();
+setupWoWSimsExport();
 setupQuestChains();
 setupGuideChecklist();
 setupQuestTooltips();
