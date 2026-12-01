@@ -148,19 +148,23 @@ const PVP_CONSUMABLES = [
 ];
 
 const RAID_CONSUMABLES = [
-  consumable("raid-natural-accuracy", "Flask of Natural Accuracy", "Raid flask", "inv_potion_76", "Use: Grants +60 Stamina and +5% Hit Chance in Mount Hyjal, Hyjal Summit, and Barrow Deeps · Persists through death · Only one flask", "Alchemy"),
-  consumable("raid-grizzly", "Elixir of the Grizzly", "Primary elixir", "inv_potione_6", "Requires Level 55 · Use: Grants +25 Strength and +2% Critical Strike Chance for 30 min", "Alchemy"),
+  consumable("raid-supreme-power", "Flask of Supreme Power", "Raid flask", "inv_potion_41", "Requires Level 50 · Use: Increases damage done by magical spells and effects by up to 150 for 2 hr · Persists through death · Only one flask", "Alchemy"),
+  consumable("raid-holy-power", "Elixir of Holy Power", "Holy damage elixir", "inv_potion_60", "Requires Level 40 · Use: Increases Holy spell damage by up to 40 for 30 min · Stacks with Greater Arcane Elixir", "Alchemy"),
+  consumable("raid-greater-arcane", "Greater Arcane Elixir", "Spell damage elixir", "inv_potion_25", "Requires Level 47 · Use: Increases spell damage by up to 35 for 1 hr · Stacks with Elixir of Holy Power", "Alchemy"),
+  consumable("raid-greater-mageblood", "Greater Mageblood Elixir", "Mana regeneration elixir", "inv_potion_45", "Use: Restores 20 mana per 5 sec for 30 min · Replaces the weaker Mageblood Elixir", "Alchemy"),
+  consumable("raid-mongoose", "Elixir of the Mongoose", "Agility and critical strike", "inv_potion_32", "Requires Level 46 · Use: Increases Agility by 25 and Critical Strike Chance by 2% for 1 hr", "Alchemy"),
+  consumable("raid-roids", "R.O.I.D.S.", "Blasted Lands strength buff", "inv_stone_15", "Binds when picked up · Unique · Use: Increases Strength by 25 for 60 min · 1 Hour Cooldown · Stacks with Juju Power", "Blasted Lands · Rage of Ages"),
+  consumable("raid-juju-power", "Juju Power", "Winterspring strength buff", "inv_misc_monsterscales_11", "Binds when picked up · Use: Increases Strength by 30 for 30 min · 1 Min Cooldown · Stacks with R.O.I.D.S.", "Winterspring · Winterfall E'ko"),
   consumable("raid-firewater", "Distilled Firewater", "Attack power", "inv_potione_6", "Requires Level 45 · Use: Grants +35 melee Attack Power for 20 min · Does not stack with Winterfall Firewater", "Alchemy"),
-  consumable("raid-dumplings", "Smoked Desert Dumplings", "Well Fed", "inv_misc_food_64", "Use: Grants +20 Strength for 15 min after eating · Replaces other Well Fed buffs", "Cooking"),
+  consumable("raid-lobster-stew", "Lobster Stew", "Well Fed", "inv_drink_17", "Requires Level 45 · Use: Restores 2,065 health over 30 sec · Eat for at least 10 sec to gain +28 Spell Damage for 15 min · Replaces other Well Fed buffs", "Cooking 275"),
   consumable("raid-chili", "Dragonbreath Chili", "Extra food proc", "inv_misc_food_62", "Use: Occasionally breathes fire at enemies · Scales with Spell Power · Stacks with a Well Fed food", "Cooking"),
   consumable("raid-spellblasting", "Major Spellblasting Potion", "Combat potion", "inv_potione_6", "Requires Level 55 · Use: Grants +47 Spell Damage for 30 sec · Use this as the single offensive potion for the Holy-heavy Seal of Righteousness build · Shares the potion cooldown", "Alchemy"),
   consumable("raid-mana", "Major Mana Potion", "Recovery", "./assets/icons/forever-134856.png", "Requires Level 49 · Use: Restores 1,350 to 2,250 mana · 2 Min Cooldown", "Alchemy"),
   consumable("raid-healing", "Major Healing Potion", "Recovery", "./assets/icons/forever-134834.png", "Requires Level 45 · Use: Restores 1,050 to 1,750 health · 2 Min Cooldown", "Alchemy"),
   consumable("raid-rejuvenation", "Major Rejuvenation Potion", "Combined recovery", "inv_potion_47", "Requires Level 50 · Use: Restores 1,440 to 1,760 health and mana · 2 Min Cooldown", "Alchemy"),
   consumable("raid-healthstone", "Major Healthstone", "Separate recovery", "./assets/icons/forever-135230.png", "Use: Restores 1,440 health · Separate from the potion cooldown · 2 Min Cooldown", "Warlock"),
-  consumable("raid-wizard-oil", "Brilliant Wizard Oil", "Weapon coating", "inv_potion_100", "Requires Level 45 · Use: Adds +36 Spell Damage and Healing and +1% Spell Critical Strike Chance to a weapon for 30 min · Stacks with the weapon's permanent enchant · Planned coating for the Holy-heavy Seal of Righteousness build", "Enchanting"),
-  consumable("raid-protection-potions", "Greater Protection Potions", "Encounter-specific", "inv_potion_54", "Use: Absorbs 1,950 to 3,250 damage from the selected magic school · Bring the school required by the encounter · Shares the potion cooldown", "Alchemy"),
-  consumable("raid-thorium-grenade", "Thorium Grenade", "Engineering · control", "inv_misc_bomb_08", "Requires Engineering 260 · Use: Deals 300 to 500 Fire damage and stuns for 3 sec in a 3-yard radius · Useful on stunnable trash · 1 Min Cooldown", "Engineering"),
+  consumable("raid-shadow-oil", "Shadow Oil", "Weapon coating", "inv_potion_23", "Requires Level 24 · Use: Gives melee hits a 15% chance to cast Shadowbolt III for 30 min · 1 sec proc cooldown · Stacks with the weapon's permanent enchant but replaces other temporary weapon coatings", "Alchemy"),
+  consumable("raid-holy-hand-grenade", "Holy Hand Grenade of Alterac", "Engineering · Holy AoE", "spell_shadow_mindbomb", "Item Level 52 · Binds when picked up · Use: Inflicts 300 to 500 Holy damage in a 3-yard radius · May occasionally backfire and imbue targets with the power of the Light · 1 Min Cooldown", "Engineering · Bless an Unsanctified Grenade"),
   consumable("raid-sapper", "Goblin Sapper Charge", "Engineering · AoE", "spell_fire_selfdestruct", "Requires Engineering 205 · Use: Deals 450 to 750 Fire damage around you and 375 to 625 damage to you · No targeting reticle · 5 Min Cooldown", "Engineering"),
   consumable("raid-repair-bot", "Field Repair Bot 74A", "Engineering · raid utility", "inv_misc_enggizmos_03", "Requires Engineering 300 · Use: Deploys a repair and vendor bot for the raid for 10 min · Consumed on use", "Engineering"),
   consumable("raid-bandage", "Heavy Runecloth Bandage", "Emergency", "inv_misc_bandage_12", "Use: Heals 2,000 health over 8 sec · Damage interrupts the channel and applies Recently Bandaged", "First Aid"),
@@ -192,7 +196,12 @@ const RAID_CONSUMABLE_GROUPS = [
   {
     title: "Persistent raid buffs",
     note: "Refresh after expiration; the flask persists through death",
-    ids: ["raid-natural-accuracy", "raid-grizzly", "raid-firewater", "raid-dumplings", "raid-chili"],
+    ids: [
+      "raid-supreme-power", "raid-holy-power", "raid-greater-arcane",
+      "raid-greater-mageblood", "raid-mongoose", "raid-roids",
+      "raid-juju-power", "raid-firewater",
+      "raid-lobster-stew", "raid-chili",
+    ],
   },
   {
     title: "Damage consumables",
@@ -201,21 +210,21 @@ const RAID_CONSUMABLE_GROUPS = [
   },
   {
     title: "Weapon coating",
-    note: "Use Brilliant Wizard Oil for the Holy-heavy build",
-    ids: ["raid-wizard-oil"],
+    note: "Use Shadow Oil for the Shockadin Shadowbolt procs",
+    ids: ["raid-shadow-oil"],
   },
   {
     title: "Recovery and protection",
     note: "Potion choices share a cooldown; Healthstone remains separate",
     ids: [
       "raid-mana", "raid-healing", "raid-rejuvenation",
-      "raid-healthstone", "raid-protection-potions", "raid-bandage",
+      "raid-healthstone", "raid-bandage",
     ],
   },
   {
     title: "Engineering raid kit",
-    note: "Trash control, burst AoE, and group repair utility",
-    ids: ["raid-thorium-grenade", "raid-sapper", "raid-repair-bot"],
+    note: "Holy AoE, burst AoE, and group repair utility",
+    ids: ["raid-holy-hand-grenade", "raid-sapper", "raid-repair-bot"],
   },
 ];
 
@@ -236,8 +245,7 @@ const CONSUMABLE_LOCKOUTS = {
   "raid-healing": lockout("POTION FAMILY · 2M", "potion"),
   "raid-rejuvenation": lockout("POTION FAMILY · 2M", "potion"),
   "raid-healthstone": lockout("HEALTHSTONE · SEPARATE 2M", "separate"),
-  "raid-protection-potions": lockout("POTION FAMILY · 2M", "potion"),
-  "raid-thorium-grenade": lockout("EXPLOSIVE · SHARED 1M", "engineering"),
+  "raid-holy-hand-grenade": lockout("EXPLOSIVE · SHARED 1M", "engineering"),
   "raid-sapper": lockout("EXPLOSIVE · 1M SHARED / 5M SELF", "engineering"),
   "raid-bandage": lockout("BANDAGE · 60S LOCKOUT", "separate"),
 };
@@ -398,13 +406,13 @@ const preRaidLeftSlots = leftSlots.map((gearSlot) => {
     ]);
   }
   if (gearSlot.id === "neck") {
-    return slot("pre-raid-neck", "Neck", "./assets/icons/emberfury-talisman.jpg", [
-      item("emberfury-talisman", "Emberfury Talisman", "UBRS · Pyroguard Emberseer", {
-        itemId: 12929,
-        icon: "./assets/icons/emberfury-talisman.jpg",
+    return slot("pre-raid-neck", "Neck", "./assets/icons/nacreous-shell-necklace.jpg", [
+      item("nacreous-shell-necklace", "Nacreous Shell Necklace", "Stratholme Live · Cannon Master Willey", {
+        itemId: 22403,
+        icon: "./assets/icons/nacreous-shell-necklace.jpg",
         quality: "Rare",
         enchant: enchant("OPTIMAL", "Necklace Spell Power · +6 Spell Power", "final", "Necklace Strength · +5 Strength"),
-        tooltip: "Item Level 61 · Binds when picked up · Neck · +8 Stamina · +7 Fire Resistance · +14 Critical Strike · +6 Spell Power · Requires Level 56",
+        tooltip: "Item Level 61 · Binds when picked up · Neck · +8 Intellect · +7 Stamina · +10 Hit · +9 Spell Power · Requires Level 56",
       }),
     ]);
   }
@@ -521,12 +529,12 @@ const preRaidRightSlots = rightSlots.map((gearSlot) => {
     ]);
   }
   if (gearSlot.id === "ring-two") {
-    return slot("pre-raid-ring-two", "Finger 2", "./assets/icons/jeremans-bauble.jpg", [
-      item("jeremans-bauble", "Jereman's Bauble", "Mount Hyjal · Return to Jereman", {
-        itemId: 275738,
-        icon: "./assets/icons/jeremans-bauble.jpg",
+    return slot("pre-raid-ring-two", "Finger 2", "inv_jewelry_ring_24", [
+      item("channelers-ring", "Channeler's Ring", "Undermine Trader · Pix Xizzix · 75 Tarnished Reals", {
+        itemId: 272406,
+        icon: "inv_jewelry_ring_24",
         quality: "Rare",
-        tooltip: "Item Level 61 · Binds when picked up · Finger · +11 Intellect · +7 Spirit · +15 Spell Power",
+        tooltip: "Item Level 65 · Binds when picked up · Unique · Finger · +14 Intellect · +10 Hit · +9 Spell Power · Requires Level 60",
       }),
     ]);
   }
