@@ -468,6 +468,16 @@ const preRaidLeftSlots = leftSlots.map((gearSlot) => {
       }),
     ]);
   }
+  if (gearSlot.id === "relic") {
+    return slot("pre-raid-relic", "Libram", "inv_relics_libramoftruth", [
+      item("libram-fervor", "Libram of Fervor", "BoE world drop · Auction House", {
+        itemId: 23203,
+        icon: "inv_relics_libramoftruth",
+        quality: "Rare",
+        tooltip: "Item Level 65 · Binds when equipped · Unique · Relic · Libram · Requires Level 60 · Equip: Increases the melee attack power bonus of Seal of the Crusader by 48 and the Holy damage increase of Judgement of the Crusader by 33",
+      }),
+    ]);
+  }
   return gearSlot;
 });
 
