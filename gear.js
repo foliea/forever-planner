@@ -144,7 +144,6 @@ const PVP_CONSUMABLES = [
   consumable("pvp-bandage", "Heavy Runecloth Bandage", "First Aid", "inv_misc_bandage_12", "Use: Heals 2,000 health over 8 sec · Damage interrupts the channel and applies Recently Bandaged", "First Aid"),
   consumable("pvp-thorium-grenade", "Thorium Grenade", "Engineering", "inv_misc_bomb_08", "Requires Engineering 260 · Use: Deals 300 to 500 Fire damage and stuns for 3 sec in a 3-yard radius · 1 Min Cooldown", "Engineering"),
   consumable("pvp-arcane-bomb", "Arcane Bomb", "Engineering · niche", "spell_shadow_mindbomb", "Requires Engineering 300 · Use: Burns 675 to 1,125 mana, deals half the mana drained as damage, and silences for 5 sec · 1 Min Cooldown", "Engineering"),
-  consumable("pvp-protection-potions", "Greater Protection Potions", "Matchup choice", "inv_potion_54", "Use: Absorbs 1,950 to 3,250 damage from the selected magic school · Carry Fire, Frost, Nature, Shadow, Holy, and Arcane as needed · Shares the potion cooldown", "Alchemy"),
 ];
 
 const RAID_CONSUMABLES = [
@@ -182,8 +181,8 @@ const PVP_CONSUMABLE_GROUPS = [
   },
   {
     title: "Mobility and defensive utility",
-    note: "Choose speed or protection according to the battleground and enemy damage",
-    ids: ["pvp-swiftness", "pvp-protection-potions"],
+    note: "Use Swiftness Potion for battleground mobility",
+    ids: ["pvp-swiftness"],
   },
   {
     title: "Engineering",
@@ -239,7 +238,6 @@ const CONSUMABLE_LOCKOUTS = {
   "pvp-bandage": lockout("BANDAGE · 60S LOCKOUT", "separate"),
   "pvp-thorium-grenade": lockout("EXPLOSIVE · SHARED 1M", "engineering"),
   "pvp-arcane-bomb": lockout("EXPLOSIVE · SHARED 1M", "engineering"),
-  "pvp-protection-potions": lockout("POTION FAMILY · 2M", "potion"),
   "raid-spellblasting": lockout("POTION FAMILY · 2M", "potion"),
   "raid-mana": lockout("POTION FAMILY · 2M", "potion"),
   "raid-healing": lockout("POTION FAMILY · 2M", "potion"),
@@ -395,13 +393,13 @@ const rightSlots = [
 
 const preRaidLeftSlots = leftSlots.map((gearSlot) => {
   if (gearSlot.id === "head") {
-    return slot("pre-raid-head", "Head", "./assets/icons/grand-crusaders-helm.jpg", [
-      item("grand-crusaders-helm", "Grand Crusader's Helm", "Stratholme Live · Balnazzar", {
-        itemId: 18718,
-        icon: "./assets/icons/grand-crusaders-helm.jpg",
+    return slot("pre-raid-head", "Head", "inv_helmet_01", [
+      item("helm-of-the-executioner", "Helm of the Executioner", "Stratholme · Baron Rivendare", {
+        itemId: 22411,
+        icon: "inv_helmet_01",
         quality: "Rare",
         enchant: enchant("OPTIMAL", "Lesser Arcanum of Voracity · +8 Strength", "final", "Lesser Arcanum of Constitution · +100 Health"),
-        tooltip: "Item Level 63 · Binds when picked up · Head · Plate · 534 Armor · +16 Strength · +16 Stamina · +10 Spirit · +10 Shadow Resistance · +17 Holy Spell Damage · Requires Level 58",
+        tooltip: "Item Level 63 · Binds when picked up · Head · Plate · 534 Armor · +15 Strength · +23 Stamina · +15 Hit · Requires Level 58",
       }),
     ]);
   }
