@@ -1741,6 +1741,38 @@ dialog::backdrop {
   font: 500 7px/1.45 "DM Mono", monospace;
 }
 
+.consumable-stat-recap {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid rgba(231, 185, 77, 0.14);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.consumable-stat-recap .stat-recap-grid {
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+}
+
+.consumable-stat-recap > .temporary-stat-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+  align-items: baseline;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: #a9abb1;
+  font: 500 10px/1.45 "DM Mono", monospace;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.temporary-stat-note strong,
+.temporary-stat-note em {
+  color: #ffd100;
+  font-style: normal;
+}
+
 .gear-lower {
   display: grid;
   grid-template-columns: 1fr 1fr;

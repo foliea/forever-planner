@@ -114,6 +114,17 @@ const SUMMARY_STATS = [
   ["resistance", "All Resistances"],
 ];
 
+const RAID_CONSUMABLE_STATS = {
+  stats: {
+    strength: 55,
+    attackPower: 35,
+    agility: 25,
+    spellDamage: 253,
+    mp5: 20,
+  },
+  meleeCriticalStrikePercent: 2,
+};
+
 const PVP_CONSUMABLES = [
   consumable("pvp-major-healing-draught", "Major Healing Draught", "BG recovery", "./assets/icons/forever-134818.png", "Requires Level 45 · Use: Restores 980 to 1,260 health · Battlegrounds only · Shares the normal potion cooldown category · 5 Min Cooldown", "PvP quartermaster"),
   consumable("pvp-major-mana-draught", "Major Mana Draught", "BG recovery", "./assets/icons/forever-134860.png", "Requires Level 45 · Use: Restores 980 to 1,260 mana · Battlegrounds only · Shares the normal potion cooldown category · 5 Min Cooldown", "PvP quartermaster"),
@@ -812,11 +823,27 @@ function render() {
   document.querySelector("#raidConsumables").innerHTML = consumableGroupsMarkup(RAID_CONSUMABLE_GROUPS, RAID_CONSUMABLES);
   document.querySelector("#pvpStatRecap").innerHTML = loadoutSummaryMarkup(leftSlots, rightSlots);
   document.querySelector("#preRaidStatRecap").innerHTML = loadoutSummaryMarkup(preRaidLeftSlots, preRaidRightSlots);
+  document.querySelector("#raidBuffedStatRecap").innerHTML = loadoutSummaryMarkup(preRaidLeftSlots, preRaidRightSlots, {
+    title: "Fully buffed sustained totals",
+    buffs: RAID_CONSUMABLE_STATS,
+    temporarySpellDamage: {
+      label: "Spellblasting",
+      amount: 47,
+      duration: "30 sec",
+    },
+    showSetBonuses: false,
+  });
   bindTooltips();
   updateProgress();
 }
 
-function loadoutSummaryMarkup(left, right) {
+function loadoutSummaryMarkup(left, right, options = {}) {
+  const {
+    title = "Character totals",
+    buffs = {},
+    temporarySpellDamage,
+    showSetBonuses = true,
+  } = options;
   const candidates = [...left, ...right].flatMap((gearSlot) => gearSlot.items);
   const totals = Object.fromEntries(
     SUMMARY_STATS.map(([key]) => [key, HUMAN_PALADIN_BASE_STATS[key] ?? 0]),
@@ -848,6 +875,10 @@ function loadoutSummaryMarkup(left, right) {
     }
   });
 
+  Object.entries(buffs.stats ?? {}).forEach(([stat, value]) => {
+    totals[stat] += value;
+  });
+
   const strengthTalentBonus = Math.floor(totals.strength * 0.1);
   totals.strength += strengthTalentBonus;
   const spellDamageTalentBonus = Math.floor(totals.intellect * 0.6);
@@ -859,7 +890,10 @@ function loadoutSummaryMarkup(left, right) {
   totals.spirit = Math.floor(totals.spirit * 1.1);
 
   const critFromRating = totals.criticalStrike / 14;
-  totals.criticalStrike = 0.7 + (totals.agility * 0.0506) + critFromRating;
+  totals.criticalStrike = 0.7
+    + (totals.agility * 0.0506)
+    + critFromRating
+    + (buffs.meleeCriticalStrikePercent ?? 0);
   totals.spellCriticalStrike = 3.5 + (totals.intellect * 0.0167) + critFromRating;
 
   const stats = SUMMARY_STATS
@@ -877,12 +911,19 @@ function loadoutSummaryMarkup(left, right) {
     .join("");
 
   return `
-    <p>Character totals</p>
+    <p>${title}</p>
     <div class="stat-recap-grid">${stats}</div>
-    <div class="stat-recap-sets">
+    ${temporarySpellDamage ? `
+      <p class="temporary-stat-note">
+        <strong>Temporary burst</strong>
+        ${temporarySpellDamage.label}: +${temporarySpellDamage.amount} Holy Spell Damage for ${temporarySpellDamage.duration}
+        <em>${totals.spellDamage + temporarySpellDamage.amount} while active</em>
+      </p>
+    ` : ""}
+    ${showSetBonuses ? `<div class="stat-recap-sets">
       <span>Active set bonuses</span>
       ${activeSets.join("")}
-    </div>
+    </div>` : ""}
   `;
 }
 
